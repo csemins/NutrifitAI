@@ -41,6 +41,7 @@ public class WalkSummaryActivity extends BaseActivity {
     private List<double[]> route = java.util.Collections.emptyList();
     private WalkMap map;
     private boolean drawn;
+    @Nullable private com.transformsai.nutrifitai.fitness.WayBack wayBack;
 
     public static Intent intent(Context c, String sessionId) {
         return new Intent(c, WalkSummaryActivity.class).putExtra(EXTRA_ID, sessionId);
@@ -91,7 +92,10 @@ public class WalkSummaryActivity extends BaseActivity {
         b.noRoute.setVisibility(hasRoute ? View.GONE : View.VISIBLE);
         if (hasRoute && !drawn) {
             drawn = true;
+            // shortest walked path from the finish back to the start (Dijkstra over the route graph)
+            wayBack = com.transformsai.nutrifitai.fitness.WayBack.of(route);
             map.showFinished(route);
+            if (wayBack != null) map.showWayBack(wayBack.path);
             map.fit(route);
         }
         DateFormat df = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT);
@@ -110,6 +114,9 @@ public class WalkSummaryActivity extends BaseActivity {
         tile(R.string.walk_s_elev, getString(R.string.walk_value_m, (int) Math.round(w.elevGainM)));
         tile(R.string.walk_s_steps, nf.format(w.steps));
         tile(R.string.walk_s_kcal, getString(R.string.walk_value_kcal, (int) Math.round(w.kcalEstimate)));
+        if (wayBack != null) {
+            tile(R.string.walk_s_back, getString(R.string.walk_value_km, WalkService.formatKm(wayBack.distanceM)));
+        }
         renderSplits(w);
     }
 

@@ -186,6 +186,15 @@ public final class WalkMap {
         map.invalidate();
     }
 
+    /** The shortest way back to the start, drawn as a dashed cyan line under the markers. */
+    public void showWayBack(List<double[]> path) {
+        Polyline back = polyline(0xFF5AD8FF, 4 * map.getContext().getResources().getDisplayMetrics().density);
+        back.getOutlinePaint().setPathEffect(new android.graphics.DashPathEffect(new float[]{18, 14}, 0));
+        back.setPoints(points(path));
+        map.getOverlays().add(map.getOverlays().indexOf(start), back);
+        map.invalidate();
+    }
+
     /** A finished walk: route, start and an end marker instead of "you are here". */
     public void showFinished(List<double[]> route) {
         show(route, Double.NaN, Double.NaN, Float.NaN);
