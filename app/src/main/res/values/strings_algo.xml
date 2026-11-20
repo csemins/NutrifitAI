@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Graph-algorithm features: similar foods (Kruskal + Disjoint Set), shortest way back on a walk (Dijkstra). -->
+<resources>
+    <string name="similar_foods">Similar foods</string>
+    <string name="similar_foods_note">Foods with a similar nutrition profile, useful for swaps. Tap one to see it.</string>
+    <string name="similar_food_chip">%1$s · %2$d kcal/100 g</string>
+    <string name="similar_food_cd">%1$s, %2$d kilocalories per 100 grams</string>
+    <string name="walk_s_back">Shortest way back</string>
+</resources>

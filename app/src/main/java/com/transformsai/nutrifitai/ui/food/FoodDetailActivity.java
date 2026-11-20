@@ -166,7 +166,27 @@ public class FoodDetailActivity extends BaseActivity {
                 unit = units.get(0);
                 setupFoodMode();
                 bindAll();
+                loadSimilar();
             });
+        });
+    }
+
+    /** Nutritionally similar foods as tappable chips (swaps); hidden when there are none. */
+    private void loadSimilar() {
+        FoodEntity target = food;
+        graph().foods.similar(target, r -> {
+            if (isFinishing() || r.value == null || r.value.isEmpty()) return;
+            b.similar.removeAllViews();
+            for (FoodEntity f : r.value) {
+                com.google.android.material.chip.Chip chip = new com.google.android.material.chip.Chip(this);
+                chip.setText(getString(R.string.similar_food_chip, f.name, (int) Math.round(f.kcal100)));
+                chip.setContentDescription(getString(R.string.similar_food_cd, f.name, (int) Math.round(f.kcal100)));
+                chip.setOnClickListener(v -> startActivity(forFood(this, f.id, date, meal, b.planned.isChecked())));
+                b.similar.addView(chip);
+            }
+            b.similarTitle.setVisibility(View.VISIBLE);
+            b.similarNote.setVisibility(View.VISIBLE);
+            b.similar.setVisibility(View.VISIBLE);
         });
     }
 

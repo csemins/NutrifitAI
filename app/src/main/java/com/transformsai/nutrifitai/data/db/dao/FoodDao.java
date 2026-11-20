@@ -44,6 +44,10 @@ public interface FoodDao {
             + "AND e.date >= :fromDate GROUP BY i.foodId ORDER BY uses DESC LIMIT :limit")
     List<FrequentFood> frequent(String uid, String fromDate, int limit);
 
+    /** Curated Bangladeshi foods plus the user's own foods: the pool for "similar foods" clustering. */
+    @Query("SELECT f.* FROM foods f WHERE " + VISIBLE + " AND (f.bangladeshi = 1 OR f.ownerUid = :uid)")
+    List<FoodEntity> clusterPool(String uid);
+
     @Query("SELECT * FROM foods WHERE id = :id")
     FoodEntity byId(String id);
 

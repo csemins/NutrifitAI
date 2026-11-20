@@ -217,6 +217,15 @@ public class FoodRepository {
         g.runIo(() -> g.postResult(cb, Result.ok(g.db.foods().byId(id))));
     }
 
+    /** Foods with a similar nutrition profile (Kruskal + Disjoint Set clustering, see FoodClusters). */
+    public void similar(FoodEntity target, Result.Callback<List<FoodEntity>> cb) {
+        g.runIo(() -> {
+            String uid = g.session.requireUid();
+            g.postResult(cb, Result.ok(com.transformsai.nutrifitai.domain.FoodClusters.similar(target,
+                    g.db.foods().clusterPool(uid))));
+        });
+    }
+
     public void servings(String foodId, Result.Callback<List<ServingEntity>> cb) {
         g.runIo(() -> g.postResult(cb, Result.ok(g.db.foods().servings(foodId))));
     }

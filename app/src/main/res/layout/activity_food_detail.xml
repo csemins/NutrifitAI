@@ -167,6 +167,13 @@
 
                 <TextView android:id="@+id/microsNote" style="@style/NL.Text.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" />
 
+                <!-- Similar foods (Kruskal + Disjoint Set clustering) -->
+                <TextView android:id="@+id/similarTitle" style="@style/NL.Text.Overline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="26dp" android:text="@string/similar_foods" android:visibility="gone" />
+
+                <TextView android:id="@+id/similarNote" style="@style/NL.Text.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/similar_foods_note" android:visibility="gone" />
+
+                <com.google.android.material.chip.ChipGroup android:id="@+id/similar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:visibility="gone" />
+
                 <!-- Source -->
                 <LinearLayout
                     android:layout_width="match_parent"
